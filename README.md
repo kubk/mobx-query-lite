@@ -1,6 +1,6 @@
 # MobX Query Lite
 
-Declarative data-fetching and server-state management library for MobX. Inspired by `react-query`.
+Declarative data-fetching and server-state management for MobX. Inspired by `react-query`.
 
 ## Install
 
