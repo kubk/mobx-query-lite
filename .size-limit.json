@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Whole package",
+    "path": "dist/index.js",
+    "limit": "2 kB"
+  },
+  {
+    "name": "makeQuery only",
+    "path": "dist/index.js",
+    "import": "{ makeQuery }",
+    "limit": "1.2 kB"
+  }
+]
