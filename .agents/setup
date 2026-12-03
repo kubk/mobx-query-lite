@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb: the pinned Node and pnpm, then dependencies from the lockfile.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+  local start=$SECONDS
+  echo "==> $1"
+  shift
+  "$@"
+  echo "    done in $((SECONDS - start))s"
+}
+
+node_version=$(tr -d '[:space:]' < .node-version)
+pnpm_version=$(node -p "require('./package.json').packageManager.split('@')[1]")
+
+ensure_node() {
+  local current
+  current=$(node -v 2>/dev/null || true)
+  # .node-version pins a major ("26") or an exact version ("26.1.0").
+  if [[ "$current" == "v$node_version" || "$current" == "v$node_version".* ]]; then
+    echo "    node $current already matches .node-version"
+    return
+  fi
+  echo "    node ${current:-missing}, installing $node_version"
+  curl --compressed -fsSL https://raw.githubusercontent.com/tj/n/master/bin/n -o /tmp/n
+  sudo bash /tmp/n "$node_version"
+  hash -r
+}
+
+ensure_pnpm() {
+  if [[ "$(pnpm -v 2>/dev/null || true)" == "$pnpm_version" ]]; then
+    echo "    pnpm $pnpm_version already installed"
+    return
+  fi
+  npm install --global --no-fund --no-audit "pnpm@$pnpm_version"
+  hash -r
+}
+
+step "Node $node_version" ensure_node
+step "pnpm $pnpm_version" ensure_pnpm
+step "Dependencies" pnpm install --frozen-lockfile --prefer-offline
