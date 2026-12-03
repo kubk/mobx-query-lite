@@ -1,8 +1,6 @@
 # MobX Query Lite
 
-Small MobX query helper for data that should survive store/component remounts during the current app session.
-
-Requires MobX 7 or newer.
+Declarative data-fetching and server-state management library for MobX. Inspired by `react-query`.
 
 ## Install
 
