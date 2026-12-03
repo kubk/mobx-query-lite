@@ -10,20 +10,6 @@ Requires MobX 7 or newer.
 npm install mobx-query-lite mobx
 ```
 
-## API
-
-- `makeQuery(...)`: creates an observable query state.
-- `makeInfiniteQuery(...)`: creates an observable cursor-paginated query state.
-- `makeMutation(...)`: creates an observable mutation state.
-- `inMemoryCache`: shared session cache used by default.
-- `invalidateQueries({ key, exact?, refetchInactive? })`: invalidates every live query whose key starts with `key`, like React Query's `invalidateQueries({ queryKey })`.
-- `hashKey(key)`: the stable string identity of a key, used by `queryRegistry` and `inMemoryCache`.
-- `queryRegistry`: map of live queries by `hashKey(key)`.
-- `refetchActiveQueries()`: refetches every query whose data is currently observed, for user-triggered refreshes such as pull to refresh. Inactive queries are left untouched.
-- `refetchActiveQueriesOnVisible(minInterval?)`: calls `refetchActiveQueries()` when the page becomes visible again, at most once per `minInterval` (5 seconds by default), so changes made outside the app show up when the user returns. Returns a function that stops listening.
-
-There is no device-storage cache or pluggable cache contract. Query data is kept in memory for the current app session.
-
 ## Basic Usage
 
 ```ts
@@ -279,3 +265,24 @@ Catch inside the query only when the error must be converted into domain data or
 ## Releasing
 
 Run `pnpm run release patch` (or `minor` / `major`). It bumps the version, commits `Release x.y.z`, tags `vx.y.z` and pushes. The tag triggers the release workflow, which runs CI, publishes to npm with provenance through trusted publishing and creates a GitHub release with the commits since the previous tag.
+
+## Projects Using It
+
+- [memo-card](https://github.com/kubk/memo-card)
+- [nomad-expense](https://github.com/kubk/nomad-expense)
+
+Using mobx-query-lite in your project? A PR adding it here is welcome.
+
+## API
+
+- `makeQuery(...)`: creates an observable query state.
+- `makeInfiniteQuery(...)`: creates an observable cursor-paginated query state.
+- `makeMutation(...)`: creates an observable mutation state.
+- `inMemoryCache`: shared session cache used by default.
+- `invalidateQueries({ key, exact?, refetchInactive? })`: invalidates every live query whose key starts with `key`, like React Query's `invalidateQueries({ queryKey })`.
+- `hashKey(key)`: the stable string identity of a key, used by `queryRegistry` and `inMemoryCache`.
+- `queryRegistry`: map of live queries by `hashKey(key)`.
+- `refetchActiveQueries()`: refetches every query whose data is currently observed, for user-triggered refreshes such as pull to refresh. Inactive queries are left untouched.
+- `refetchActiveQueriesOnVisible(minInterval?)`: calls `refetchActiveQueries()` when the page becomes visible again, at most once per `minInterval` (5 seconds by default), so changes made outside the app show up when the user returns. Returns a function that stops listening.
+
+There is no device-storage cache or pluggable cache contract. Query data is kept in memory for the current app session.
